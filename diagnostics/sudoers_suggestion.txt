@@ -1,0 +1,5 @@
+# Suggested sudoers entries for limited, passwordless checks (replace USER)
+# Example (replace USER with your username):
+# USER ALL=(ALL) NOPASSWD: /usr/sbin/iptables, /sbin/iptables-save, /usr/sbin/ss, /bin/systemctl, /bin/cat, /usr/bin/tail
+
+# Safer: list full paths found via `which` and include only needed commands.

@@ -1,0 +1,1 @@
+122019 python3 src/test_project/server.py --host 0.0.0.0 --port 3250 --tls --cert-file cert.pem --key-file cert.key

@@ -1,0 +1,13 @@
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                             
+LISTEN 0      4096       127.0.0.1:631        0.0.0.0:*                                       
+LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*                                       
+LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*                                       
+LISTEN 0      5          127.0.0.1:29754      0.0.0.0:*                                       
+LISTEN 0      5            0.0.0.0:3250       0.0.0.0:*    users:(("python3",pid=122019,fd=3))
+LISTEN 0      4096           [::1]:631           [::]:*                                       
+
+--- processes ---
+122019 python3 src/test_project/server.py --host 0.0.0.0 --port 3250 --tls --cert-file cert.pem --key-file cert.key
+
+--- local IPs ---
+192.168.86.31 

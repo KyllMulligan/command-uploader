@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Command Uploader</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>body{font-family:system-ui,Arial;margin:24px;max-width:800px}label{display:block;margin-top:12px}textarea{width:100%;height:240px}</style>
+</head>
+<body>
+  <h1>Upload Command File</h1>
+  <label>Token: <input id="token" value="changeme" style="width:300px" /></label>
+  <label>Filename: <input id="filename" placeholder="example.cmd" style="width:300px" /></label>
+  <label>Content:</label>
+  <textarea id="content"></textarea>
+  <div style="margin-top:12px">
+    <button id="send">Upload</button>
+  </div>
+  <pre id="out" style="background:#f6f8fa;border:1px solid #ddd;padding:12px;margin-top:12px;white-space:pre-wrap"></pre>
+  <h2 style="margin-top:20px">Live Status</h2>
+  <div style="display:flex;gap:16px">
+    <div style="flex:1">
+      <div style="font-weight:600;margin-bottom:6px">Available Commands</div>
+      <div id="commandsList" style="background:#fff;border:1px solid #ddd;padding:12px;max-height:300px;overflow:auto;font-family:monospace"></div>
+    </div>
+    <div style="flex:1">
+      <div style="font-weight:600;margin-bottom:6px">Recent Log</div>
+      <div id="status" style="background:#fff;border:1px solid #ddd;padding:12px;max-height:300px;overflow:auto;font-family:monospace"></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('send').addEventListener('click', async function(){
+      const token = document.getElementById('token').value;
+      const filename = document.getElementById('filename').value;
+      const content = document.getElementById('content').value;
+      const out = document.getElementById('out');
+      out.textContent = 'Sending...';
+      try{
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({action:'upload_command', token, filename, content})
+        });
+        const j = await res.json();
+        out.textContent = JSON.stringify(j, null, 2);
+      }catch(e){
+        out.textContent = 'Error: '+e;
+      }
+    });
+
+    async function fetchStatus(){
+      try{
+        const res = await fetch('/status');
+        const j = await res.json();
+        if(!j.ok){
+          document.getElementById('status').textContent = JSON.stringify(j);
+          return;
+        }
+
+        // build commands list with load buttons
+        const cl = document.getElementById('commandsList');
+        cl.innerHTML = '';
+        if(j.commands && j.commands.length){
+          for(const c of j.commands){
+            const row = document.createElement('div');
+            row.style.display = 'flex';
+            row.style.justifyContent = 'space-between';
+            row.style.alignItems = 'center';
+            row.style.padding = '4px 0';
+            const title = document.createElement('div');
+            title.textContent = (c.processed? '✓ ' : '  ') + c.filename;
+            title.style.flex = '1';
+            const btn = document.createElement('button');
+            btn.textContent = 'Load';
+            btn.style.marginLeft = '8px';
+            btn.addEventListener('click', ()=> loadCommand(c.filename));
+            row.appendChild(title);
+            row.appendChild(btn);
+            cl.appendChild(row);
+          }
+        } else {
+          cl.textContent = '(none)';
+        }
+
+        // show recent logs
+        const s = document.getElementById('status');
+        let html = '';
+        if(j.log && j.log.length){
+          for(const L of j.log) html += L + '\n';
+        } else html += '(no log)\n';
+        s.textContent = html;
+      }catch(e){
+        const s = document.getElementById('status');
+        s.textContent = 'status error: '+e;
+      }
+    }
+
+    async function loadCommand(filename){
+      const token = document.getElementById('token').value;
+      try{
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({action:'read_file', token, path: 'commands/' + filename})
+        });
+        const j = await res.json();
+        if(j.ok && j.content !== undefined){
+          document.getElementById('filename').value = filename;
+          document.getElementById('content').value = j.content;
+          document.getElementById('out').textContent = 'Loaded ' + filename;
+        } else {
+          document.getElementById('out').textContent = JSON.stringify(j);
+        }
+      }catch(e){
+        document.getElementById('out').textContent = 'Error: '+e;
+      }
+    }
+
+    // initial fetch + polling
+    fetchStatus();
+    setInterval(fetchStatus, 3000);
+  </script>
+</body>
+</html>

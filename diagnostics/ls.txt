@@ -1,0 +1,13 @@
+total 72
+-rw-rw-r-- 1 kpm37 kpm37    46 Jan  5 13:58 collected_at.txt
+-rw-rw-r-- 1 kpm37 kpm37  1121 Jan  5 13:58 gpu_info.txt
+-rw-rw-r-- 1 kpm37 kpm37   324 Jan  5 13:58 host_server.log.txt
+-rw-rw-r-- 1 kpm37 kpm37     7 Jan  5 13:58 host_server.pid.txt
+-rw-rw-r-- 1 kpm37 kpm37  1021 Jan  5 13:58 iptables.txt
+-rw-rw-r-- 1 kpm37 kpm37   665 Jan  5 13:58 listeners.txt
+-rw-rw-r-- 1 kpm37 kpm37    15 Jan  5 13:58 local_ips.txt
+-rw-rw-r-- 1 kpm37 kpm37 31161 Jan  5 13:58 lshw.txt
+-rw-rw-r-- 1 kpm37 kpm37     0 Jan  5 13:58 ls.txt
+-rw-rw-r-- 1 kpm37 kpm37   116 Jan  5 13:58 processes.txt
+-rw-rw-r-- 1 kpm37 kpm37    13 Jan  5 13:58 public_ip.txt
+-rw-rw-r-- 1 kpm37 kpm37   321 Jan  5 13:58 sudoers_suggestion.txt

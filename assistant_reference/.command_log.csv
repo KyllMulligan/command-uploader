@@ -1,0 +1,17 @@
+2026-01-05T14:05:51.878320Z,list_files
+2026-01-05T14:17:33.363211Z,upload_command
+2026-01-05T14:35:26.542863Z,upload_command,test_upload2.cmd
+2026-01-05T14:36:50.158688Z,upload_command,test_upload3.cmd
+2026-01-05T14:36:50.158952Z,processed,commands/test_upload3.cmd
+2026-01-05T16:13:48.738214Z,start,"{""host"": ""127.0.0.1"", ""port"": 8001}"
+2026-01-05T16:26:08.656645Z,start,"{""host"": ""0.0.0.0"", ""port"": 8001}"
+2026-01-05T16:40:16.813854Z,start,"{""host"": ""0.0.0.0"", ""port"": 8001}"
+2026-01-05T17:19:32.462742Z,read_file,commands/test_upload.cmd
+2026-01-05T17:19:35.140255Z,upload_command,test_upload.cmd
+2026-01-05T17:19:35.140959Z,processed,commands/test_upload.cmd
+2026-01-05T17:19:41.173514Z,read_file,commands/test_upload2.cmd
+2026-01-05T17:19:42.171011Z,upload_command,test_upload2.cmd
+2026-01-05T17:19:42.172972Z,processed,commands/test_upload2.cmd
+2026-01-05T17:23:02.935424Z,start,"{""host"": ""0.0.0.0"", ""port"": 3250}"
+2026-01-05T17:35:39.775097Z,start,"{""host"": ""0.0.0.0"", ""port"": 3250}"
+2026-01-05T17:36:21.041185Z,start,"{""host"": ""0.0.0.0"", ""port"": 3250}"

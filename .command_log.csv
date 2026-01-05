@@ -1,0 +1,79 @@
+2026-01-05T14:05:51.878320Z,list_files
+2026-01-05T14:17:33.363211Z,upload_command
+2026-01-05T14:35:26.542863Z,upload_command,test_upload2.cmd
+2026-01-05T14:36:50.158688Z,upload_command,test_upload3.cmd
+2026-01-05T14:36:50.158952Z,processed,commands/test_upload3.cmd
+2026-01-05T16:13:48.738214Z,start,"{""host"": ""127.0.0.1"", ""port"": 8001}"
+2026-01-05T16:26:08.656645Z,start,"{""host"": ""0.0.0.0"", ""port"": 8001}"
+2026-01-05T16:40:16.813854Z,start,"{""host"": ""0.0.0.0"", ""port"": 8001}"
+2026-01-05T17:19:32.462742Z,read_file,commands/test_upload.cmd
+2026-01-05T17:19:35.140255Z,upload_command,test_upload.cmd
+2026-01-05T17:19:35.140959Z,processed,commands/test_upload.cmd
+2026-01-05T17:19:41.173514Z,read_file,commands/test_upload2.cmd
+2026-01-05T17:19:42.171011Z,upload_command,test_upload2.cmd
+2026-01-05T17:19:42.172972Z,processed,commands/test_upload2.cmd
+2026-01-05T17:23:02.935424Z,start,"{""host"": ""0.0.0.0"", ""port"": 3250}"
+2026-01-05T17:35:39.775097Z,start,"{""host"": ""0.0.0.0"", ""port"": 3250}"
+2026-01-05T17:36:21.041185Z,start,"{""host"": ""0.0.0.0"", ""port"": 3250}"
+2026-01-05T19:13:44.698547Z,start,"{""host"": ""0.0.0.0"", ""port"": 3250}"
+2026-01-05T19:13:58.364009Z,start,"{""host"": ""0.0.0.0"", ""port"": 3250}"
+2026-01-05T19:14:23.872673Z,archive_command,commands/test_upload.cmd
+2026-01-05T19:14:23.872833Z,archive_command,commands/test_upload2.cmd
+2026-01-05T19:14:23.872916Z,archive_command,commands/test_upload3.cmd
+2026-01-05T19:17:15.745363Z,start,"{""host"": ""0.0.0.0"", ""port"": 3250}"
+2026-01-05T19:17:24.537288Z,start,"{""host"": ""0.0.0.0"", ""port"": 3250}"
+2026-01-05T19:24:15.277220Z,get_reference_info,"{""action"": ""get_reference_info""}"
+2026-01-05T19:27:15.288075Z,get_reference_info,"{""action"": ""get_reference_info""}"
+2026-01-05T19:27:41.121670Z,get_reference_info,"{""action"": ""get_reference_info""}"
+2026-01-05T19:28:22.018383Z,get_reference_info,"{""action"": ""get_reference_info""}"
+2026-01-05T19:28:25.578154Z,get_reference_info,"{""action"": ""get_reference_info""}"
+2026-01-05T19:28:39.548941Z,get_reference_info,"{""action"": ""get_reference_info""}"
+2026-01-05T19:29:13.464063Z,get_reference_info,"{""action"": ""get_reference_info""}"
+2026-01-05T19:30:00.749451Z,start,"{""host"": ""0.0.0.0"", ""port"": 3250}"
+2026-01-05T19:30:06.418981Z,get_reference_info,"{""action"": ""get_reference_info""}"
+2026-01-05T19:30:09.778668Z,get_reference_info,"{""action"": ""get_reference_info""}"
+2026-01-05T19:30:32.965263Z,get_reference_info,"{""action"": ""get_reference_info""}"
+2026-01-05T19:35:40.503569Z,start,"{""host"": ""0.0.0.0"", ""port"": 3250}"
+2026-01-05T19:35:53.268999Z,enqueue_command,queued_test.cmd
+2026-01-05T19:35:57.295397Z,enqueue_command,queued_test.cmd
+2026-01-05T19:36:30.839992Z,get_reference_info,"{""action"": ""get_reference_info""}"
+2026-01-05T19:36:41.598649Z,upload_command,direct_test.cmd
+2026-01-05T19:36:41.598888Z,processed,commands/direct_test.cmd
+2026-01-05T19:37:25.149598Z,start,"{""host"": ""0.0.0.0"", ""port"": 3250}"
+2026-01-05T19:37:35.571733Z,enqueue_command,queued_test2.cmd
+2026-01-05T19:37:35.571806Z,queue_enqueue,queued_test2.cmd
+2026-01-05T19:37:35.572478Z,processed,commands/queued_test2.cmd
+2026-01-05T19:37:35.572559Z,queue_processed,"{""item"": ""queued_test2.cmd""}"
+2026-01-05T19:37:38.842832Z,enqueue_command,queued_test2.cmd
+2026-01-05T19:37:38.842911Z,queue_enqueue,queued_test2.cmd
+2026-01-05T19:37:38.843584Z,processed,commands/queued_test2.cmd
+2026-01-05T19:37:38.843629Z,queue_processed,"{""item"": ""queued_test2.cmd""}"
+2026-01-05T19:40:22.190288Z,start,"{""host"": ""0.0.0.0"", ""port"": 3250}"
+2026-01-05T19:43:19.957179Z,read_file,commands/direct_test.cmd
+2026-01-05T19:43:23.926773Z,enqueue_command,direct_test.cmd
+2026-01-05T19:43:23.926888Z,queue_enqueue,direct_test.cmd
+2026-01-05T19:43:23.927895Z,processed,commands/direct_test.cmd
+2026-01-05T19:43:23.927961Z,queue_processed,"{""item"": ""direct_test.cmd""}"
+2026-01-05T19:46:22.102776Z,read_file,commands/direct_test.cmd
+2026-01-05T19:46:23.362698Z,enqueue_command,direct_test.cmd
+2026-01-05T19:46:23.362779Z,queue_enqueue,direct_test.cmd
+2026-01-05T19:46:23.363451Z,processed,commands/direct_test.cmd
+2026-01-05T19:46:23.363608Z,queue_processed,"{""item"": ""direct_test.cmd""}"
+2026-01-05T19:46:24.209719Z,read_file,commands/queued_test2.cmd
+2026-01-05T19:46:24.741806Z,enqueue_command,queued_test2.cmd
+2026-01-05T19:46:24.741875Z,queue_enqueue,queued_test2.cmd
+2026-01-05T19:46:24.742483Z,processed,commands/queued_test2.cmd
+2026-01-05T19:46:24.742521Z,queue_processed,"{""item"": ""queued_test2.cmd""}"
+2026-01-05T19:46:25.110496Z,enqueue_command,queued_test2.cmd
+2026-01-05T19:46:25.110559Z,queue_enqueue,queued_test2.cmd
+2026-01-05T19:46:25.338051Z,enqueue_command,queued_test2.cmd
+2026-01-05T19:46:25.338115Z,queue_enqueue,queued_test2.cmd
+2026-01-05T19:46:25.498537Z,enqueue_command,queued_test2.cmd
+2026-01-05T19:46:25.498599Z,queue_enqueue,queued_test2.cmd
+2026-01-05T19:46:25.743319Z,processed,commands/queued_test2.cmd
+2026-01-05T19:46:25.743379Z,queue_processed,"{""item"": ""queued_test2.cmd""}"
+2026-01-05T19:46:26.744081Z,processed,commands/queued_test2.cmd
+2026-01-05T19:46:26.744136Z,queue_processed,"{""item"": ""queued_test2.cmd""}"
+2026-01-05T19:46:27.744880Z,processed,commands/queued_test2.cmd
+2026-01-05T19:46:27.744961Z,queue_processed,"{""item"": ""queued_test2.cmd""}"
+2026-01-05T19:46:35.568791Z,start,"{""host"": ""0.0.0.0"", ""port"": 3250}"

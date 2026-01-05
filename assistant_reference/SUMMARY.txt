@@ -1,0 +1,10 @@
+Collected reference files for assistant usage:
+
+- diagnostics/: detailed runtime diagnostics, listeners, logs, iptables (if available)
+- lshw.txt, gpu_info.txt: hardware probe outputs
+- .command_log.csv: server activity log (if present)
+- src/test_project/server.py, ui.html: server and UI sources
+- commands/: uploaded command files
+
+Location: assistant_reference.tar.gz at project root
+Generated: $(date -u)
