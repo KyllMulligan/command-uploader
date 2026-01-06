@@ -2,6 +2,7 @@
 import csv
 import gzip
 import json
+import mimetypes
 import os
 import shutil
 import ssl
@@ -468,6 +469,30 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(
                     200, {"ok": True, "queue": qlist, "queue_size": len(qlist)}
                 )
+            except Exception as e:
+                return self._send(500, {"error": str(e)})
+        # serve simple static assets from the package static/ dir
+        if self.path.startswith("/static/"):
+            try:
+                rel = self.path[len("/static/") :]
+                base = os.path.join(os.path.dirname(__file__), "static")
+                target = os.path.abspath(os.path.join(base, rel))
+                # ensure it's under the static dir
+                if not target.startswith(os.path.abspath(base)):
+                    return self._send(403, {"error": "forbidden"})
+                if not os.path.exists(target):
+                    return self._send(404, {"error": "not found"})
+                ctype, _ = mimetypes.guess_type(target)
+                if not ctype:
+                    ctype = "application/octet-stream"
+                with open(target, "rb") as fh:
+                    data = fh.read()
+                self.send_response(200)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
             except Exception as e:
                 return self._send(500, {"error": str(e)})
         if self.path == "/status":
