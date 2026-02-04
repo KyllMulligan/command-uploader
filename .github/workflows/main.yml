@@ -1,0 +1,19 @@
+name: Deploy to Windows VM
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, windows]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync to a stable folder on the VM
+        shell: pwsh
+        run: |
+          $dest = "C:\command-uploader"
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+          robocopy "$env:GITHUB_WORKSPACE" $dest /MIR /XD ".git" ".github" | Out-Null
+          Write-Host "Deployed to $dest"
